@@ -1,7 +1,3 @@
-.vscode
-signal-cli-config
-__pycache__
-*.pyc
-dist
-*.egg-info
-example-local
+.env
+.sh
+.txt

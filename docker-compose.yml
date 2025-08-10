@@ -1,0 +1,35 @@
+services:
+  signal-cli:
+    image: bbernhard/signal-cli-rest-api:latest
+    container_name: signal-cli-prod
+    environment:
+      - MODE=json-rpc
+    volumes:
+      - C:\config\signal-api:/home/.local/share/signal-cli
+    ports:
+      - "8080:8080"
+    networks:
+      - local-network-prod
+    restart: unless-stopped
+
+  signalbot:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    container_name: signalbot-prod
+    env_file: .env
+    environment:
+      - SIGNAL_SERVICE=signal-cli-prod:8080
+    networks:
+      - local-network-prod
+    volumes:
+      - ./data:/app/data
+    depends_on:
+      - signal-cli
+    restart: unless-stopped
+networks:
+  local-network-prod:
+   name: local-network-prod
+   driver: bridge
+
+  

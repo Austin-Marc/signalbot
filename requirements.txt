@@ -1,0 +1,8 @@
+python-docker
+├── src
+│   ├── ai.py
+│   └── config.ini
+├── Dockerfile
+├── requirements.txt
+├── .dockerignore
+└── README.md
